@@ -1,0 +1,37 @@
+name: Broken link or outdated URL
+description: A data broker opt-out URL, agency link, or resource link is broken
+title: "[BROKEN]: "
+labels: ["bug", "hide-yourself"]
+body:
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which page?
+      options:
+        - Hide Yourself (data broker opt-outs)
+        - Records page (agency info)
+        - SOL info page
+        - Court records / search tools
+        - Further reading / external links
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Which site or link is broken?
+      placeholder: "e.g., TruePeopleSearch opt-out, Radaris privacy page"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happens when you click it?
+      description: 404? Redirect? Login wall? Different page than expected?
+    validations:
+      required: true
+  - type: input
+    id: new_url
+    attributes:
+      label: Do you know the correct URL?
+      placeholder: "https://..."

@@ -1,0 +1,35 @@
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+
+  /* Hide chrome that doesn't belong on paper */
+  [data-no-print="true"],
+  nav,
+  button {
+    display: none !important;
+  }
+
+  /* Show printable regions full-bleed */
+  [data-printable="true"] {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #fff !important;
+  }
+
+  [data-printable="true"] * {
+    color: #000 !important;
+    background: #fff !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+  }
+
+  /* Encourage paragraphs to stay together */
+  p, li, h1, h2, h3 { page-break-inside: avoid; }
+  h1, h2, h3 { page-break-after: avoid; }
+
+  /* Sensible base font for paper */
+  html, body { font-size: 11pt; line-height: 1.5; }
+}

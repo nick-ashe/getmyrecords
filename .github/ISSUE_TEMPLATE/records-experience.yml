@@ -1,0 +1,94 @@
+name: I requested my records — here's what happened
+description: Tell us whether the letter worked, what the agency required, and what to change
+title: "[EXPERIENCE]: "
+labels: ["records-request", "state-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing this. Real-world reports are the most valuable contribution to this project. Your experience helps the next person.
+  - type: dropdown
+    id: state
+    attributes:
+      label: Which state?
+      options:
+        - Alabama
+        - Alaska
+        - Arizona
+        - Arkansas
+        - California
+        - Colorado
+        - Connecticut
+        - Delaware
+        - Florida
+        - Georgia
+        - Hawaii
+        - Idaho
+        - Illinois
+        - Indiana
+        - Iowa
+        - Kansas
+        - Kentucky
+        - Louisiana
+        - Maine
+        - Maryland
+        - Massachusetts
+        - Michigan
+        - Minnesota
+        - Mississippi
+        - Missouri
+        - Montana
+        - Nebraska
+        - Nevada
+        - New Hampshire
+        - New Jersey
+        - New Mexico
+        - New York
+        - North Carolina
+        - North Dakota
+        - Ohio
+        - Oklahoma
+        - Oregon
+        - Pennsylvania
+        - Rhode Island
+        - South Carolina
+        - South Dakota
+        - Tennessee
+        - Texas
+        - Utah
+        - Vermont
+        - Virginia
+        - Washington
+        - West Virginia
+        - Wisconsin
+        - Wyoming
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: What happened?
+      options:
+        - Letter was accepted — I received my records
+        - Letter was accepted but response was incomplete
+        - Letter was rejected — agency required something different
+        - No response after 30+ days
+        - Agency directed me to a specific form or portal
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Tell us more
+      description: |
+        What did the agency require that our letter didn't include? How long did it take?
+        Did they ask for ID, a specific form, or a different submission method?
+        Any tips for the next person requesting records in your state?
+    validations:
+      required: true
+  - type: input
+    id: timeline
+    attributes:
+      label: How long from sending to receiving records?
+      placeholder: "e.g., 3 weeks, 2 months, still waiting"

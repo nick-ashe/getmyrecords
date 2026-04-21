@@ -1,0 +1,107 @@
+name: State data correction or addition
+description: Report incorrect SOL data, agency info, or add records-request procedures for a state
+title: "[STATE]: "
+labels: ["state-data"]
+body:
+  - type: dropdown
+    id: state
+    attributes:
+      label: Which state?
+      options:
+        - Alabama
+        - Alaska
+        - Arizona
+        - Arkansas
+        - California
+        - Colorado
+        - Connecticut
+        - Delaware
+        - Florida
+        - Georgia
+        - Hawaii
+        - Idaho
+        - Illinois
+        - Indiana
+        - Iowa
+        - Kansas
+        - Kentucky
+        - Louisiana
+        - Maine
+        - Maryland
+        - Massachusetts
+        - Michigan
+        - Minnesota
+        - Mississippi
+        - Missouri
+        - Montana
+        - Nebraska
+        - Nevada
+        - New Hampshire
+        - New Jersey
+        - New Mexico
+        - New York
+        - North Carolina
+        - North Dakota
+        - Ohio
+        - Oklahoma
+        - Oregon
+        - Pennsylvania
+        - Rhode Island
+        - South Carolina
+        - South Dakota
+        - Tennessee
+        - Texas
+        - Utah
+        - Vermont
+        - Virginia
+        - Washington
+        - West Virginia
+        - Wisconsin
+        - Wyoming
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: What kind of data?
+      options:
+        - Civil statute of limitations (SOL)
+        - Criminal statute of limitations
+        - Lookback / revival window
+        - Agency name or address
+        - Records-request procedure
+        - Required form
+        - Response deadline
+        - Third-party access rules
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What does the site currently say?
+      description: Copy the current text from the site, or describe what's there.
+  - type: textarea
+    id: correct
+    attributes:
+      label: What should it say?
+      description: The correct information. Be specific.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: How do you know? Link to statute, agency website, bill number, or explain your expertise.
+    validations:
+      required: true
+  - type: dropdown
+    id: expertise
+    attributes:
+      label: Your background (optional)
+      options:
+        - Survivor who requested records in this state
+        - Attorney practicing in this state
+        - Advocate / social worker
+        - Researcher
+        - Other
