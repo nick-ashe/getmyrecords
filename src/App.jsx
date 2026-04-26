@@ -193,16 +193,35 @@ const cardSt = { backgroundColor:"#fff", borderRadius:10, border:"1px solid #E5E
    CRISIS BAR
    ═══════════════════════════════════════════ */
 
-function CrisisBar({ expanded, onToggle }) {
+function CrisisBar({ expanded, onToggle, readingMode, onToggleReading }) {
   return (
     <div style={{ borderBottom: expanded ? "1px solid #FECACA" : "none" }}>
-      <button onClick={onToggle} style={{
-        width:"100%", padding:"8px 20px", border:"none", backgroundColor: expanded ? "#FEF2F2" : "transparent",
-        cursor:"pointer", fontFamily:fonts, fontSize:12, color: expanded ? "#991B1B" : "#9CA3AF",
-        textAlign:"center", fontWeight:500,
-      }}>
-        {expanded ? "▲ Close" : "Need help right now? Tap here."} 
-      </button>
+      <div style={{ display:"flex", alignItems:"center", backgroundColor: expanded ? "#FEF2F2" : "transparent" }}>
+        <button onClick={onToggle} style={{
+          flex:1, padding:"8px 12px 8px 20px", border:"none", backgroundColor:"transparent",
+          cursor:"pointer", fontFamily:fonts, fontSize:12, color: expanded ? "#991B1B" : "#9CA3AF",
+          textAlign:"left", fontWeight:500,
+        }}>
+          {expanded ? "▲ Close" : "Need help right now? Tap here."}
+        </button>
+        <div data-no-print="true" style={{ display:"flex", gap:4, alignItems:"center", paddingRight:10 }}>
+          <button
+            onClick={onToggleReading}
+            aria-label={readingMode === "large" ? "Switch to normal text size" : "Switch to larger text size"}
+            style={{
+              padding:"5px 8px", borderRadius:14, border:"1px solid #D1D5DB",
+              backgroundColor:"#fff", color:"#374151",
+              fontFamily:fonts, fontSize:11, fontWeight:700, cursor:"pointer",
+              display:"flex", alignItems:"center", gap:2,
+              boxShadow:"0 1px 2px rgba(0,0,0,0.05)",
+            }}
+          >
+            <span style={{ fontSize:12 }}>A</span>
+            <span style={{ fontSize:10 }}>{readingMode === "large" ? "−" : "+"}</span>
+          </button>
+          <QuickExitButton />
+        </div>
+      </div>
       {expanded && (
         <div style={{ padding:"0 20px 14px", fontSize:13, lineHeight:1.8, color:"#991B1B", backgroundColor:"#FEF2F2", textAlign:"center" }}>
           <div><strong>911</strong> — if you're in immediate danger</div>
@@ -5157,7 +5176,7 @@ export default function App() {
       zoom: readingMode === "large" ? 1.2 : 1,
     }}>
 
-      <CrisisBar expanded={crisis} onToggle={() => setCrisis(!crisis)} />
+      <CrisisBar expanded={crisis} onToggle={() => setCrisis(!crisis)} readingMode={readingMode} onToggleReading={toggleReadingMode} />
       <LanguageBar />
       {page === "home" && <HomePage setPage={navigate} reportCount={reports.length} />}
       {page === "sense" && <SensePage setPage={navigate} />}
@@ -5176,40 +5195,11 @@ export default function App() {
       {page === "hide" && <HideYourselfPage setPage={navigate} />}
       {page === "contribute" && <ContributePage setPage={navigate} />}
       {page === "crisis" && <CrisisPage />}
-      <FloatingControls readingMode={readingMode} onToggleReading={toggleReadingMode} />
       <NavBar page={page} setPage={navigate} />
     </div>
   );
 }
 
-function FloatingControls({ readingMode, onToggleReading }) {
-  return (
-    <div data-no-print="true" style={{
-      position:"fixed",
-      top:"calc(env(safe-area-inset-top, 0px) + 12px)",
-      right:"calc(env(safe-area-inset-right, 0px) + 12px)",
-      zIndex:9999,
-      display:"flex", gap:6, alignItems:"center",
-    }}>
-      <button
-        onClick={onToggleReading}
-        aria-label={readingMode === "large" ? "Switch to normal text size" : "Switch to larger text size"}
-        title={readingMode === "large" ? "Normal text" : "Larger text (easier reading)"}
-        style={{
-          padding:"8px 12px", borderRadius:20, border:"1px solid #D1D5DB",
-          backgroundColor:"#fff", color:"#374151",
-          fontFamily:fonts, fontSize:12, fontWeight:700, cursor:"pointer",
-          boxShadow:"0 1px 3px rgba(0,0,0,0.08)",
-          display:"flex", alignItems:"center", gap:4,
-        }}
-      >
-        <span style={{ fontSize:14 }}>A</span>
-        <span style={{ fontSize:11 }}>{readingMode === "large" ? "−" : "+"}</span>
-      </button>
-      <QuickExitButton />
-    </div>
-  );
-}
 
 const QUICK_EXIT_URL = "https://www.weather.com";
 
@@ -5232,20 +5222,20 @@ function QuickExitButton() {
       aria-label="Quick exit — leave this site immediately. You can also press the Escape key."
       title="Quick exit (or press Esc)"
       style={{
-        padding:"8px 14px", borderRadius:20, border:"none",
+        padding:"5px 10px", borderRadius:14, border:"none",
         backgroundColor:"#DC2626", color:"#fff",
-        fontFamily:fonts, fontSize:12, fontWeight:700,
-        cursor:"pointer", boxShadow:"0 2px 8px rgba(220,38,38,0.35)",
-        display:"flex", alignItems:"center", gap:6,
+        fontFamily:fonts, fontSize:11, fontWeight:700,
+        cursor:"pointer", boxShadow:"0 1px 3px rgba(220,38,38,0.3)",
+        display:"flex", alignItems:"center", gap:4,
+        whiteSpace:"nowrap",
       }}
     >
       <span aria-hidden="true">✕</span>
-      Quick exit
+      Exit
       <span style={{
-        fontSize:10, fontWeight:600, opacity:0.85,
-        padding:"1px 5px", borderRadius:4,
+        fontSize:9, fontWeight:600, opacity:0.85,
+        padding:"1px 4px", borderRadius:3,
         border:"1px solid rgba(255,255,255,0.4)",
-        marginLeft:2,
       }}>Esc</span>
     </button>
   );
