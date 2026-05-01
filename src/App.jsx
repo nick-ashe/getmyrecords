@@ -1937,6 +1937,20 @@ ${rec.fullName}
         </p>
 
         <div style={{ marginBottom:20 }}>
+          <label style={labelSt}>Which state's agency did you write to?</label>
+          <select value={selState} onChange={e=>setSelState(e.target.value)} style={{ ...inputSt, fontSize:15, padding:"13px 14px", cursor:"pointer", appearance:"auto" }}>
+            <option value="">Choose a state...</option>
+            {US_STATES.filter(s=>s!=="DC").map(s=><option key={s} value={s}>{s}</option>)}
+          </select>
+        </div>
+
+        {!sd && (
+          <div style={{ padding:14, borderRadius:10, backgroundColor:"#FEF3C7", border:"1px solid #FDE68A", fontSize:13, color:"#78350F", lineHeight:1.7, marginBottom:16 }}>
+            Pick a state above to generate the follow-up letter. The letter pulls in the right agency address and the legal authority for your state.
+          </div>
+        )}
+
+        <div style={{ marginBottom:20 }}>
           <label style={labelSt}>What happened?</label>
           {[
             { id:"no_response", label:"No response at all", desc:"I sent my request and heard nothing back", color:"#DC2626" },
