@@ -198,9 +198,9 @@ function CrisisBar({ expanded, onToggle, readingMode, onToggleReading }) {
     <div style={{ borderBottom: expanded ? "1px solid #FECACA" : "none" }}>
       <div style={{ display:"flex", alignItems:"center", backgroundColor: expanded ? "#FEF2F2" : "transparent" }}>
         <button onClick={onToggle} style={{
-          flex:1, padding:"8px 12px", border:"none", backgroundColor:"transparent",
+          flex:1, padding:"8px 12px 8px 20px", border:"none", backgroundColor:"transparent",
           cursor:"pointer", fontFamily:fonts, fontSize:12, color: expanded ? "#991B1B" : "#9CA3AF",
-          textAlign:"center", fontWeight:500,
+          textAlign:"left", fontWeight:500,
         }}>
           {expanded ? "▲ Close" : "Need help right now? Tap here."}
         </button>
