@@ -198,9 +198,9 @@ function CrisisBar({ expanded, onToggle, readingMode, onToggleReading }) {
     <div style={{ borderBottom: expanded ? "1px solid #FECACA" : "none" }}>
       <div style={{ display:"flex", alignItems:"center", backgroundColor: expanded ? "#FEF2F2" : "transparent" }}>
         <button onClick={onToggle} style={{
-          flex:1, padding:"8px 12px 8px 20px", border:"none", backgroundColor:"transparent",
+          flex:1, padding:"8px 12px", border:"none", backgroundColor:"transparent",
           cursor:"pointer", fontFamily:fonts, fontSize:12, color: expanded ? "#991B1B" : "#9CA3AF",
-          textAlign:"left", fontWeight:500,
+          textAlign:"center", fontWeight:500,
         }}>
           {expanded ? "▲ Close" : "Need help right now? Tap here."}
         </button>
@@ -285,6 +285,38 @@ function LanguageBar() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function BetaBanner({ setPage }) {
+  const [dismissed, setDismissed] = useState(() => {
+    try { return localStorage.getItem("gmr_beta_dismissed") === "1"; } catch { return false; }
+  });
+  if (dismissed) return null;
+  const dismiss = () => {
+    try { localStorage.setItem("gmr_beta_dismissed", "1"); } catch {}
+    setDismissed(true);
+  };
+  return (
+    <div style={{
+      backgroundColor:"#FFFBEB", borderBottom:"1px solid #FDE68A",
+      padding:"8px 16px", display:"flex", alignItems:"center", gap:8,
+      fontFamily:fonts, fontSize:12, color:"#78350F", lineHeight:1.5,
+    }}>
+      <div style={{ flex:1 }}>
+        <strong>This site is new — help us get it right.</strong>{" "}
+        We're verifying state-specific legal data with attorneys and survivors. If something looks wrong or incomplete,{" "}
+        <button onClick={()=>setPage("contribute")} style={{
+          background:"none", border:"none", padding:0, color:"#92400E",
+          textDecoration:"underline", cursor:"pointer", fontFamily:fonts, fontSize:12, fontWeight:600,
+        }}>tell us</button>.
+        Your feedback makes this better for the next person.
+      </div>
+      <button onClick={dismiss} aria-label="Dismiss" style={{
+        background:"none", border:"none", padding:"2px 6px", cursor:"pointer",
+        color:"#92400E", fontSize:16, fontWeight:700, lineHeight:1,
+      }}>×</button>
     </div>
   );
 }
@@ -5178,6 +5210,7 @@ export default function App() {
 
       <CrisisBar expanded={crisis} onToggle={() => setCrisis(!crisis)} readingMode={readingMode} onToggleReading={toggleReadingMode} />
       <LanguageBar />
+      <BetaBanner setPage={navigate} />
       {page === "home" && <HomePage setPage={navigate} reportCount={reports.length} />}
       {page === "sense" && <SensePage setPage={navigate} />}
       {page === "prep" && <PrepPage setPage={navigate} />}
